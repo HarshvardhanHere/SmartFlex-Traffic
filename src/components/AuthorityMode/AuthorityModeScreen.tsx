@@ -1,5 +1,4 @@
-
-import React, { useState } from 'react';
+import React from 'react';
 import { AppState } from '../../types';
 import { RouteVisualization } from '../GodMode/RouteVisualization';
 import { LaneStatsPanel } from '../UserMode/LaneStatsPanel'; // Importing from UserMode
@@ -18,8 +17,7 @@ export const AuthorityModeScreen: React.FC<AuthorityModeScreenProps> = ({
   onStateChange,
   onBack
 }) => {
-  // We keep this state only to highlight the lane on the map when clicked
-  const [highlightedLaneId, setHighlightedLaneId] = useState<string>('');
+  // REMOVED: Unused 'highlightedLaneId' state to fix Build Error TS6133
 
   const handleBlockLane = (laneId: string) => {
     const lane = state.lanes.find(l => l.id === laneId);
@@ -76,7 +74,8 @@ export const AuthorityModeScreen: React.FC<AuthorityModeScreenProps> = ({
           <RouteVisualization
             mari={state.mari}
             lanes={state.lanes}
-            onLaneClick={setHighlightedLaneId} // Clicking map updates visual selection
+            // Passed empty function to satisfy prop requirement without causing unused var error
+            onLaneClick={() => {}} 
           />
         </div>
 
