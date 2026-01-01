@@ -1,0 +1,107 @@
+1. FORMULAS NEEDED FOR YOUR EXPECTATION
+For Screen 1 (God Mode - Main Artery Visualization)
+MARI (Main Artery Relief Index)
+
+From document: The formula modeling artery stress/pressure
+Controls the color intensity of the main S-curve route
+Your scroll increments: 25%, 50%, 75%, 100% represent MARI values from 0.25 to 1.0
+
+Lane Suggestivity Trigger
+
+From Point L and MARI table: When MARI increases, the system becomes more "aggressive"
+The gray arteries become active based on MARI thresholds
+Reference: The 4-scenario MARI table (Case 1-4) showing Dormant → Aggressive states
+
+For Screen 2 (User Mode - Route Selection)
+Lane Confidence Score (C_L)
+The master equation:
+C_L(t) = δ_active(t) · min(C_cap, C_base + C_trav + C_user - P_fail - P_auth)
+Where:
+
+C_base: Starting at 60 (cold start) or carried from previous day
+C_trav: Σ(k_s/i) for i=1 to N_s, where k_s = 5
+C_user: min(30, Σ(W_u · S_j)) capped at 30 points
+P_fail: Σ(P_base × D_severity) with multipliers (U-turn: 1.5×, Standstill: 2.0×, Abandonment: 0.5×)
+P_auth: Authority penalty (becomes C_L when blocked)
+C_cap: Hard cap at 90
+
+Detour Distance Calculation
+From Point D (D.G1):
+MaxDetour = √(TotalDistance)
+
+For trips under 5km: flat 1km limit
+For trips over 5km: square root function
+Important note: Detours are cumulative across 4-5 micro-detours, not single diversions
+
+Incentives (CRU Calculation)
+From Point F:
+Reward (CRU) = Base_Rate × Artery_Stress_Multiplier × Distance_Factor
+Where Artery_Stress_Multiplier comes from MARI value
+Vehicle Tier Eligibility
+From Point E:
+
+Tier 1: Two-wheelers, three-wheelers, hatchbacks
+Tier 2: Sedans and similar
+Tier 3: SUVs, large sedans, small trucks
+Tier 4: Large trucks, trolleys
+Tier 5: Emergency vehicles
+
+Evidence Display ("X vehicles in Y minutes")
+From Points B.G1 and C.G1:
+
+Track successful traversals by vehicle tier
+Display count within recency window (default: recent timeframe)
+Vehicle-class-specific counting
+
+Usability Threshold (Should lane be shown?)
+From Usability Framework:
+
+Band U1 (Usable): C_L ≥ 70% → Show lane
+Band U3 (Not Usable): C_L < 55% → Hide lane (kill switch activated)
+Hysteresis: Entrance at 70%, exit at 55%
+
+For User Feedback Loop (After "Was lane traversable?")
+Confidence Adjustment on "Yes":
+
+Increment C_trav using harmonic sum: add k_s/(N_s+1) where k_s=5
+
+Confidence Adjustment on "No":
+
+Apply P_fail penalty based on severity
+If explicit "Not usable": 1.5× multiplier (similar to U-turn)
+
+Confidence Adjustment on "Took U-turn":
+
+Apply P_fail with severity 1.5×
+Decrement user reliability weight
+Trigger corroboration check (Point H.G4): if 80% report failure → 60-min cooldown
+
+Kill Switch Activation:
+From Final Lane Confidence Model:
+If C_L drops below 55:
+  δ_active = 0 for 15 minutes
+  Lane becomes LOCKED (invisible, C_L = 0 during cooldown)
+For Screen 3 (Authority Mode)
+Authority Penalty Application
+From Point J and Final Model Section 3.5:
+On Lane Block: P_auth = C_L(current) → Forces C_L to 0
+On Lane Unblock: P_auth = 0 → Score resumes from pre-ban value
+Authority Penalty Initial Reduction
+From Point J.G1:
+
+When authority marks unusable: reduce confidence by 50% initially
+
+Authority Penalty Recovery
+From Point J.G2:
+
+If 80% success rate in next hour → reduce penalty by 25%
+If continues another hour → reduce to 0%
+
+Stats Display Requirements:
+
+Current C_L value
+Current MARI value
+N_s (number of successful traversals)
+N_f (number of failures)
+Current δ_active state (active/locked)
+Cooldown timer if locked

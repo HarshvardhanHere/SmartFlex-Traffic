@@ -1,0 +1,145 @@
+.lane-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.lane-card:hover:not(.disabled) {
+  border-color: #2196F3;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+  transform: translateY(-2px);
+}
+
+.lane-card.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f5f5f5;
+}
+
+.lane-card.locked {
+  border-color: #f44336;
+  background: #ffebee;
+}
+
+.lane-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #eee;
+}
+
+.lane-card-header h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.locked-badge {
+  background: #f44336;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.inactive-badge {
+  background: #ff9800;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lane-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lane-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.lane-metric.evidence {
+  background: #e3f2fd;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.metric-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+}
+
+.lane-disabled-message {
+  background: rgba(255, 243, 205, 0.9);
+  color: #856404;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.lane-warning-message {
+  background: rgba(255, 193, 7, 0.2);
+  color: #856404;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 193, 7, 0.5);
+}
+
+.lane-good-message {
+  background: rgba(76, 175, 80, 0.2);
+  color: #2e7d32;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(76, 175, 80, 0.5);
+}
+
+.select-lane-button {
+  width: 100%;
+  padding: 12px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.select-lane-button:hover {
+  background: #45a049;
+}

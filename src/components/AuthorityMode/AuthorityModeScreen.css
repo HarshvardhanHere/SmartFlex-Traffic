@@ -1,0 +1,121 @@
+.authority-mode-screen {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.authority-mode-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  position: relative;
+}
+
+.authority-mode-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #333;
+}
+
+.back-button {
+  padding: 10px 20px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #0b7dda;
+}
+
+.mari-display {
+  font-size: 18px;
+  color: #333;
+}
+
+.mari-display strong {
+  color: #f44336;
+  font-size: 20px;
+}
+
+.authority-mode-content {
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  gap: 24px;
+  align-items: start;
+}
+
+.authority-visualization {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lane-selector-container {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lane-select-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.lane-select-dropdown {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.lane-select-dropdown:hover {
+  border-color: #2196F3;
+}
+
+.lane-select-dropdown:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.instruction-text {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 16px;
+  border-radius: 8px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 16px;
+}
+
+@media (max-width: 1200px) {
+  .authority-mode-content {
+    grid-template-columns: 1fr;
+  }
+}
+

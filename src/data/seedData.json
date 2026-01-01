@@ -1,0 +1,53 @@
+{
+  "mainRouteDistance": 64,
+  "lanes": [
+    {
+      "id": "L1",
+      "name": "Lane 1",
+      "totalDistance": 12,
+      "detourDistance": 3.46,
+      "c_base": 90,
+      "n_s": 2500,
+      "n_f": 12,
+      "userReliabilityWeight": 1.0,
+      "suggestedVehicleTiers": [1, 2, 3],
+      "c_trav": 0, "c_user": 0, "p_fail": 0, "p_auth": 0, "delta_active": true, "traversals": [], "authorityBlocked": false
+    },
+    {
+      "id": "L2",
+      "name": "Lane 2",
+      "totalDistance": 8,
+      "detourDistance": 2.83,
+      "c_base": 65,
+      "n_s": 320,
+      "n_f": 45,
+      "userReliabilityWeight": 1.0,
+      "suggestedVehicleTiers": [1, 2, 3, 4],
+      "c_trav": 0, "c_user": 0, "p_fail": 0, "p_auth": 0, "delta_active": true, "traversals": [], "authorityBlocked": false
+    },
+    {
+      "id": "L3",
+      "name": "Lane 3 ",
+      "totalDistance": 15,
+      "detourDistance": 3.87,
+      "c_base": 55,
+      "n_s": 40,
+      "n_f": 1,
+      "userReliabilityWeight": 1.0,
+      "suggestedVehicleTiers": [1, 2],
+      "c_trav": 0, "c_user": 0, "p_fail": 0, "p_auth": 0, "delta_active": true, "traversals": [], "authorityBlocked": false
+    },
+    {
+      "id": "L4",
+      "name": "Lane 4",
+      "totalDistance": 6,
+      "detourDistance": 2.45,
+      "c_base": 40,
+      "n_s": 600,
+      "n_f": 180,
+      "userReliabilityWeight": 1.0,
+      "suggestedVehicleTiers": [3, 4, 5],
+      "c_trav": 0, "c_user": 0, "p_fail": 0, "p_auth": 0, "delta_active": true, "traversals": [], "authorityBlocked": false
+    }
+  ]
+}

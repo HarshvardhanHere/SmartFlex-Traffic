@@ -1,0 +1,137 @@
+.user-mode-screen {
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+.user-mode-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  position: relative;
+}
+
+.user-mode-header h1 {
+  margin: 0;
+  font-size: 28px;
+  color: #333;
+}
+
+.back-button {
+  padding: 10px 20px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #0b7dda;
+}
+
+.mari-display {
+  font-size: 18px;
+  color: #333;
+}
+
+.mari-display strong {
+  color: #f44336;
+  font-size: 20px;
+}
+
+.user-mode-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.user-mode-map-container {
+  position: relative;
+}
+
+.user-mode-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-mode-tier-selector-container {
+  position: sticky;
+  top: 20px;
+  z-index: 5;
+}
+
+.selected-tier-info {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.selected-tier-info h3 {
+  margin: 0 0 16px 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.change-tier-button {
+  width: 100%;
+  padding: 10px;
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.change-tier-button:hover {
+  background: #f57c00;
+}
+
+.user-mode-lanes-container h2 {
+  color: #333;
+  margin-bottom: 16px;
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lane-cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .user-mode-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .user-mode-map-container {
+    order: 2;
+  }
+  
+  .user-mode-right-panel {
+    order: 1;
+  }
+}
+

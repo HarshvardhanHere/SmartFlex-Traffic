@@ -1,0 +1,80 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-content {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.popup-title {
+  margin: 0 0 12px 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.popup-message {
+  margin: 0 0 20px 0;
+  font-size: 16px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.popup-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.popup-button-primary {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.popup-button-primary:hover {
+  background-color: #45a049;
+}
+
+.popup-button-secondary {
+  background-color: #2196F3;
+  color: white;
+}
+
+.popup-button-secondary:hover {
+  background-color: #0b7dda;
+}
+
+.popup-button-danger {
+  background-color: #f44336;
+  color: white;
+}
+
+.popup-button-danger:hover {
+  background-color: #da190b;
+}
+
